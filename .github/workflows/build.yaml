@@ -1,35 +1,31 @@
 name: Java CI with Maven
 
-on:
-  push:
-    branches: [ main, 'hacking/**' ]
-  pull_request:
-    branches: [ main ]
+on: push
 
 jobs:
   build:
     name: Build server
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
-    - name: Check out sources
-      uses: actions/checkout@v4
+      - name: Check out sources
+        uses: actions/checkout@v4
 
-    - name: Set up JDK 21
-      uses: actions/setup-java@v4
-      with:
-        distribution: 'temurin'
-        java-version: 21
-        cache: 'maven'
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: 21
+          cache: 'maven'
 
-    - name: Build with Maven
-      run: |
-        cd server
-        ./mvnw -B verify -U --file pom.xml
+      - name: Build with Maven
+        run: |
+          cd server
+          ./mvnw -B verify -U --file pom.xml
 
   buildpacks:
     name: Build Image with Buildpacks
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Check out sources
@@ -51,7 +47,7 @@ jobs:
 
   buildpacks-native:
     name: Build Native Image with Buildpacks
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     steps:
       - name: Check out sources
